@@ -2,7 +2,7 @@
   "version": 2,
   "models": [{
     "model": "C:\\ai\\basalt_models\\Swift-Qwen4-35B-A3B-MXFP8.basalt",
-    "alias": "qwen4-basalt",
+    "alias": "Basalt-UM890",
     "gpu": "0",
     "max-context": 262144,
     "kv": "int8",

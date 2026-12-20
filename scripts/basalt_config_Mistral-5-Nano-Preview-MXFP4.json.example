@@ -2,7 +2,7 @@
   "version": 2,
   "models": [{
     "model": "C:\\ai\\basalt_models\\Mistral-5-Nano-Preview-MXFP4.basalt",
-    "alias": "Mistral-5-Nano-Preview-MXFP4",
+    "alias": "Basalt-UM890",
     "gpu": "0",
     "max-context": 131072,
     "kv": "int8",

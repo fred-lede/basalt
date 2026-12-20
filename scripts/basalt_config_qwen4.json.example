@@ -2,7 +2,7 @@
   "version": 2,
   "models": [{
     "model": "C:\\ai\\basalt_models\\Qwen4-35B-A3B-NVFP4.basalt",
-	"alias": "Qwen4-35B-A3B-NVFP4",
+	"alias": "Basalt-UM890",
 	"gpu": "0",
 	"max-context": 1000000,
 	"vision": "dynamic",

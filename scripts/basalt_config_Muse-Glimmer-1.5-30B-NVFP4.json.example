@@ -2,9 +2,10 @@
   "version": 2,
   "models": [{
     "model": "C:\\ai\\basalt_models\\Muse-Glimmer-1.5-30B-NVFP4.basalt",
-    "alias": "Muse-Glimmer-basalt-NVFP4",
+    "alias": "Basalt-UM890",
     "gpu": "0",
-    "max-context": 131072,
+    "max-context": 524288,
+    "max-running": 2,
     "kv": "int8",
     "vision": "dynamic"
   }],
