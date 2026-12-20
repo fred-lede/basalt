@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "models": [{
+    "model": "C:\\ai\\basalt_models\\Qwen3.8-FN-UD-IQ3_XXS.basalt",
+    "alias": "qwen3.8-basalt",
+    "gpu": "0",
+    "max-context": 262144,
+    "kv": "int8",
+    "vision": "dynamic"
+  }],
+  "engine": {
+    "ple-io": "ram",
+    "spec": 8,
+    "resident-experts": false,
+    "vram-reserve-mib": 700,
+    "pool-affinity": "auto",
+	"reasoning_effort": "medium"
+  },
+  "server": { "host": "0.0.0.0", "port": 47832 }
+}

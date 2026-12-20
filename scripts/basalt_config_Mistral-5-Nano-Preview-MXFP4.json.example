@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "models": [{
+    "model": "C:\\ai\\basalt_models\\Mistral-5-Nano-Preview-MXFP4.basalt",
+    "alias": "Mistral-5-Nano-Preview-MXFP4",
+    "gpu": "0",
+    "max-context": 131072,
+    "kv": "int8",
+    "vision": "dynamic"
+  }],
+  "engine": {
+	"fit-max-tokens": true,
+    "vram-reserve-mib": 700,
+    "pool-affinity": "all",
+	"reasoning-effort": "medium"
+  },
+  "server": { "host": "0.0.0.0", "port": 47832 }
+}

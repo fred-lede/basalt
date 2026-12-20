@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "models": [{
+    "model": "C:\\ai\\basalt_models\\Swift-Qwen4-35B-A3B-MXFP8.basalt",
+    "alias": "qwen4-basalt",
+    "gpu": "0",
+    "max-context": 262144,
+    "kv": "int8",
+    "vision": "dynamic"
+  }],
+  "engine": {
+    "ple-io": "ram",
+	"drafter": "dflash2",
+    "spec": 8,
+	"fit-max-tokens": true,
+    "resident-experts": false,
+    "vram-reserve-mib": 700,
+    "pool-affinity": "all",
+	"reasoning-effort": "medium"
+  },
+  "server": { "host": "0.0.0.0", "port": 47832 }
+}

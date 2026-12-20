@@ -1,0 +1,1 @@
+basalt serve --config basalt_config_Mistral-5-Nano-Preview-MXFP4.json --api-key-file C:\ai\basalt\bin\apikey.txt

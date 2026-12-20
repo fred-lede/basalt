@@ -1,0 +1,1 @@
+basalt serve --config basalt_config_qwen3.8_IQ2_XS.json --api-key-file C:\ai\basalt\bin\apikey.txt
