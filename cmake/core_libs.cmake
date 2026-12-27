@@ -142,8 +142,8 @@ add_library(kernels STATIC src/kernels/cuda/quantize_act.cu
                         src/kernels/cuda/adapter_experts.cu
                         src/ngram/ple_reader.cpp)
 # Tensor-core tiles and GQA's packed E2M1 KV conversion require architecture-specific instructions.
-add_library(kernels_tile STATIC src/kernels/cuda/moe_tile.cu src/kernels/cuda/head_topk.cu src/kernels/cuda/q8_mma.cu
-  src/kernels/cuda/gqa_attn.cu)
+add_library(kernels_tile STATIC src/kernels/cuda/moe_tile.cu src/kernels/cuda/head_topk.cu
+  src/kernels/cuda/head_topk_screen.cu src/kernels/cuda/q8_mma.cu src/kernels/cuda/gqa_attn.cu)
 set_target_properties(kernels_tile PROPERTIES CUDA_ARCHITECTURES ${BASALT_CUDA_ARCH_A})
 target_include_directories(kernels_tile PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(kernels_tile PUBLIC core ${_gpu_runtime_target})
@@ -234,9 +234,12 @@ add_library(tiers STATIC src/core/expert_source.cpp src/core/expert_source_compl
 target_include_directories(tiers PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(tiers PUBLIC core kernels kernels_cpu ${_gpu_runtime_target})
 # the routed-expert tier: slots, per-layer LRU, RAM tier with CPU compute, file reads, second cards
-add_library(expert_tier STATIC src/core/expert_tier.cpp src/core/expert_tier_direct.cpp src/core/expert_tier_lookup.cpp
-  src/core/expert_tier_places.cpp src/core/expert_tier_plan.cpp src/core/expert_tier_ram.cpp src/core/expert_tier_share.cpp
-  src/core/expert_tier_split.cpp src/core/tier_reports.cpp)
+add_library(expert_tier STATIC src/core/expert_tier.cpp src/core/expert_tier_direct.cpp src/core/expert_tier_ext.cpp src/core/expert_tier_fetch.cpp
+  src/core/expert_tier_lend.cpp src/core/expert_tier_lookup.cpp src/core/expert_tier_peer.cpp
+  src/core/expert_tier_places.cpp src/core/expert_tier_plan.cpp src/core/expert_tier_promo_stage.cpp
+  src/core/expert_tier_ram.cpp src/core/expert_tier_restore.cpp src/core/expert_tier_share.cpp
+  src/core/expert_tier_shared_ram.cpp src/core/expert_tier_split.cpp
+  src/core/tier_reports.cpp)
 target_include_directories(expert_tier PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include PRIVATE ${_gpu_include_directories})
 target_link_libraries(expert_tier PUBLIC model tiers peer_share mmq core kernels kernels_cpu platform ${_gpu_runtime_target})
 if(BASALT_MODEL_QWEN4EXP)
@@ -285,6 +288,13 @@ if(BUILD_TESTING)
   basalt_embed_manifest(peer_capacity_test)
   basalt_cpu_test(NAME peer_capacity_test COMMAND peer_capacity_test)
   set_tests_properties(peer_capacity_test PROPERTIES TIMEOUT 60)
+
+  add_executable(deferred_restore_test tests/core/deferred_restore_test.cpp)
+  target_include_directories(deferred_restore_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+  target_link_libraries(deferred_restore_test PRIVATE warnings)
+  basalt_embed_manifest(deferred_restore_test)
+  basalt_cpu_test(NAME deferred_restore_test COMMAND deferred_restore_test)
+  set_tests_properties(deferred_restore_test PROPERTIES TIMEOUT 60)
 
   add_executable(host_registration_test tests/core/host_registration_test.cpp)
   target_link_libraries(host_registration_test PRIVATE tiers)
